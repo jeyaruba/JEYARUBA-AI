@@ -1,9 +1,13 @@
+```python
 import streamlit as st
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 
-# ---------------- PAGE CONFIG ----------------
+# ==========================================
+# JEYARUBA AI
+# INTELLIGENT · PERSONAL · POWERFUL
+# ==========================================
 
 st.set_page_config(
     page_title="JEYARUBA AI",
@@ -14,7 +18,9 @@ st.set_page_config(
 BASE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 ADAPTER_MODEL = "jeyaruba/JEYARUBA-AI"
 
-# ---------------- DESIGN ----------------
+# ==========================================
+# DESIGN
+# ==========================================
 
 st.markdown("""
 <style>
@@ -22,22 +28,37 @@ st.markdown("""
     background: #080B18;
     color: white;
 }
+
 h1 {
     color: #38BDF8;
     text-align: center;
 }
+
 .subtitle {
     color: #A78BFA;
     text-align: center;
+    font-size: 17px;
 }
+
 .stChatMessage {
     background: #11182D;
     border-radius: 12px;
 }
+
+.stChatInput {
+    border: 1px solid #38BDF8;
+}
+
+footer {
+    visibility: hidden;
+}
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<h1>✦ JEYARUBA AI</h1>", unsafe_allow_html=True)
+st.markdown(
+    "<h1>✦ JEYARUBA AI</h1>",
+    unsafe_allow_html=True
+)
 
 st.markdown(
     '<p class="subtitle">INTELLIGENT · PERSONAL · POWERFUL</p>',
@@ -48,16 +69,20 @@ st.divider()
 
 st.markdown("### Your Personal AI Assistant")
 
-# ---------------- LOAD TRAINED MODEL ----------------
+# ==========================================
+# LOAD TRAINED MODEL
+# ==========================================
 
 @st.cache_resource
 def load_model():
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(
+        BASE_MODEL
+    )
 
     base_model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
-        torch_dtype=torch.float32,
+        dtype=torch.float32,
         low_cpu_mem_usage=True
     )
 
@@ -71,7 +96,9 @@ def load_model():
     return tokenizer, model
 
 
-# ---------------- GENERATE RESPONSE ----------------
+# ==========================================
+# GENERATE AI RESPONSE
+# ==========================================
 
 def generate_response(prompt):
 
@@ -91,7 +118,7 @@ def generate_response(prompt):
         return_tensors="pt"
     )
 
-    with torch.no_grad():
+    with torch.inference_mode():
 
         outputs = model.generate(
             inputs,
@@ -111,7 +138,9 @@ def generate_response(prompt):
     return response.strip()
 
 
-# ---------------- CHAT HISTORY ----------------
+# ==========================================
+# CHAT HISTORY
+# ==========================================
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -122,7 +151,13 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 
-prompt = st.chat_input("Message JEYARUBA AI...")
+# ==========================================
+# CHAT INPUT
+# ==========================================
+
+prompt = st.chat_input(
+    "Message JEYARUBA AI..."
+)
 
 if prompt:
 
@@ -136,10 +171,14 @@ if prompt:
 
     with st.chat_message("assistant"):
 
-        with st.spinner("JEYARUBA AI is thinking..."):
+        with st.spinner("✦ JEYARUBA AI is thinking..."):
 
             try:
+
                 answer = generate_response(prompt)
+
+                if not answer:
+                    answer = "I couldn't generate a response. Please try again."
 
                 st.markdown(answer)
 
@@ -150,12 +189,25 @@ if prompt:
 
             except Exception as error:
 
-                st.error(f"Model loading or generation failed: {error}")
+                st.error("JEYARUBA AI Error")
 
+                st.exception(error)
+
+
+# ==========================================
+# FOOTER
+# ==========================================
 
 st.divider()
 
 st.markdown(
-    "<center>POWERED BY JEYARUBA | PERSONALIZED SLM | VERSION 1.0</center>",
+    """
+    <center>
+    POWERED BY JEYARUBA |
+    PERSONALIZED SLM |
+    VERSION 1.0
+    </center>
+    """,
     unsafe_allow_html=True
 )
+```
