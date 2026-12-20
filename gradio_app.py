@@ -123,7 +123,7 @@ with gr.Blocks(title="JEYARUBA AI", theme=gr.themes.Soft(), css=css) as demo:
         voice_button.click(voice_assistant, inputs=audio, outputs=voice_output)
 
     gr.Markdown("## 💬 AI Chat")
-    chatbot = gr.Chatbot(type="messages", height=420)
+    chatbot = gr.Chatbot(height=420)
     with gr.Row():
         message = gr.Textbox(placeholder="Message JEYARUBA AI...", show_label=False, scale=8)
         send = gr.Button("Send", variant="primary", scale=1)
