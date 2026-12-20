@@ -1,6 +1,12 @@
+```text
 streamlit
 torch
 transformers
 peft
 accelerate
 safetensors
+gradio==6.33.1
+pypdf
+python-docx
+SpeechRecognition
+```
